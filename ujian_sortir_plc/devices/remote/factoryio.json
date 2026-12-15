@@ -1,0 +1,214 @@
+{
+  "name": "factoryio",
+  "protocol": "modbus-tcp",
+  "modbusTcpConfig": {
+    "transport": "tcp",
+    "host": "127.0.0.1",
+    "port": 5030,
+    "timeout": 1000,
+    "slaveId": 1,
+    "ioGroups": [
+      {
+        "id": "fio_inputs",
+        "name": "FactoryIO_Sensors",
+        "functionCode": "2",
+        "cycleTime": 20,
+        "offset": "0",
+        "length": 16,
+        "errorHandling": "keep-last-value",
+        "ioPoints": [
+          {
+            "id": "in_0",
+            "name": "Start_Btn",
+            "type": "BOOL",
+            "iecLocation": "%IX0.0"
+          },
+          {
+            "id": "in_1",
+            "name": "Stop_Btn_NC",
+            "type": "BOOL",
+            "iecLocation": "%IX0.1"
+          },
+          {
+            "id": "in_2",
+            "name": "Reset_Btn",
+            "type": "BOOL",
+            "iecLocation": "%IX0.2"
+          },
+          {
+            "id": "in_3",
+            "name": "EStop_NC",
+            "type": "BOOL",
+            "iecLocation": "%IX0.3"
+          },
+          {
+            "id": "in_4",
+            "name": "Vision_Hijau",
+            "type": "BOOL",
+            "iecLocation": "%IX0.4"
+          },
+          {
+            "id": "in_5",
+            "name": "Diffuse_1",
+            "type": "BOOL",
+            "iecLocation": "%IX0.5"
+          },
+          {
+            "id": "in_6",
+            "name": "Pusher1_Front",
+            "type": "BOOL",
+            "iecLocation": "%IX0.6"
+          },
+          {
+            "id": "in_7",
+            "name": "Pusher1_Back",
+            "type": "BOOL",
+            "iecLocation": "%IX0.7"
+          },
+          {
+            "id": "in_8",
+            "name": "Vision_Biru",
+            "type": "BOOL",
+            "iecLocation": "%IX1.0"
+          },
+          {
+            "id": "in_9",
+            "name": "Diffuse_2",
+            "type": "BOOL",
+            "iecLocation": "%IX1.1"
+          },
+          {
+            "id": "in_10",
+            "name": "Pusher2_Front",
+            "type": "BOOL",
+            "iecLocation": "%IX1.2"
+          },
+          {
+            "id": "in_11",
+            "name": "Pusher2_Back",
+            "type": "BOOL",
+            "iecLocation": "%IX1.3"
+          },
+          {
+            "id": "in_12",
+            "name": "Vision_Kuning",
+            "type": "BOOL",
+            "iecLocation": "%IX1.4"
+          },
+          {
+            "id": "in_13",
+            "name": "Diffuse_3",
+            "type": "BOOL",
+            "iecLocation": "%IX1.5"
+          },
+          {
+            "id": "in_14",
+            "name": "Pusher3_Front",
+            "type": "BOOL",
+            "iecLocation": "%IX1.6"
+          },
+          {
+            "id": "in_15",
+            "name": "Pusher3_Back",
+            "type": "BOOL",
+            "iecLocation": "%IX1.7"
+          }
+        ]
+      },
+      {
+        "id": "fio_coils",
+        "name": "FactoryIO_Actuators",
+        "functionCode": "15",
+        "cycleTime": 20,
+        "offset": "0",
+        "length": 8,
+        "errorHandling": "keep-last-value",
+        "ioPoints": [
+          {
+            "id": "out_0",
+            "name": "Conveyor_Run",
+            "type": "BOOL",
+            "iecLocation": "%QX0.0"
+          },
+          {
+            "id": "out_1",
+            "name": "Emitter_Emit",
+            "type": "BOOL",
+            "iecLocation": "%QX0.1"
+          },
+          {
+            "id": "out_2",
+            "name": "Pusher1_Out",
+            "type": "BOOL",
+            "iecLocation": "%QX0.2"
+          },
+          {
+            "id": "out_3",
+            "name": "Pusher2_Out",
+            "type": "BOOL",
+            "iecLocation": "%QX0.3"
+          },
+          {
+            "id": "out_4",
+            "name": "Pusher3_Out",
+            "type": "BOOL",
+            "iecLocation": "%QX0.4"
+          },
+          {
+            "id": "out_5",
+            "name": "Start_Light",
+            "type": "BOOL",
+            "iecLocation": "%QX0.5"
+          },
+          {
+            "id": "out_6",
+            "name": "Stop_Light",
+            "type": "BOOL",
+            "iecLocation": "%QX0.6"
+          },
+          {
+            "id": "out_7",
+            "name": "Reset_Light",
+            "type": "BOOL",
+            "iecLocation": "%QX0.7"
+          }
+        ]
+      },
+      {
+        "id": "fio_regs",
+        "name": "FactoryIO_Displays",
+        "functionCode": "16",
+        "cycleTime": 20,
+        "offset": "0",
+        "length": 4,
+        "errorHandling": "keep-last-value",
+        "ioPoints": [
+          {
+            "id": "reg_0",
+            "name": "Counter_Hijau",
+            "type": "INT",
+            "iecLocation": "%QW0"
+          },
+          {
+            "id": "reg_1",
+            "name": "Counter_Biru",
+            "type": "INT",
+            "iecLocation": "%QW1"
+          },
+          {
+            "id": "reg_2",
+            "name": "Counter_Kuning",
+            "type": "INT",
+            "iecLocation": "%QW2"
+          },
+          {
+            "id": "reg_3",
+            "name": "Counter_Total",
+            "type": "INT",
+            "iecLocation": "%QW3"
+          }
+        ]
+      }
+    ]
+  }
+}

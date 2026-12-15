@@ -1,0 +1,11 @@
+# Build & temporary files
+build/
+*.o
+*.so
+*.bak
+*.tmp
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/

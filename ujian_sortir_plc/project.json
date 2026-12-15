@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "name": "ujian_sortir_plc",
+    "type": "plc-project"
+  },
+  "data": {
+    "dataTypes": [],
+    "pous": [],
+    "configuration": {
+      "resource": {
+        "tasks": [
+          {
+            "name": "task0",
+            "triggering": "Cyclic",
+            "interval": "T#20ms",
+            "priority": 1
+          }
+        ],
+        "instances": [
+          {
+            "name": "instance0",
+            "task": "task0",
+            "program": "main"
+          }
+        ],
+        "globalVariables": [
+          {
+            "name": "Start_Btn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.0",
+            "documentation": "PB ON (NO)",
+            "debug": false
+          },
+          {
+            "name": "Stop_Btn_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.1",
+            "documentation": "Stop Button (NC: TRUE normal, FALSE pressed)",
+            "debug": false
+          },
+          {
+            "name": "Reset_Btn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.2",
+            "documentation": "Reset Button (NO)",
+            "debug": false
+          },
+          {
+            "name": "EStop_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.3",
+            "documentation": "Emergency Stop (NC latching: TRUE normal, FALSE pressed)",
+            "debug": false
+          },
+          {
+            "name": "Vision_Hijau",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.4",
+            "documentation": "Vision Sensor 1 (Green Bases)",
+            "debug": false
+          },
+          {
+            "name": "Diffuse_1",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.5",
+            "documentation": "Diffuse Sensor 1 at Pusher 1",
+            "debug": false
+          },
+          {
+            "name": "Pusher1_Front",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.6",
+            "documentation": "Pusher 1 Front Limit",
+            "debug": false
+          },
+          {
+            "name": "Pusher1_Back",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX0.7",
+            "documentation": "Pusher 1 Back Limit",
+            "debug": false
+          },
+          {
+            "name": "Vision_Biru",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.0",
+            "documentation": "Vision Sensor 2 (Blue Bases)",
+            "debug": false
+          },
+          {
+            "name": "Diffuse_2",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.1",
+            "documentation": "Diffuse Sensor 2 at Pusher 2",
+            "debug": false
+          },
+          {
+            "name": "Pusher2_Front",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.2",
+            "documentation": "Pusher 2 Front Limit",
+            "debug": false
+          },
+          {
+            "name": "Pusher2_Back",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.3",
+            "documentation": "Pusher 2 Back Limit",
+            "debug": false
+          },
+          {
+            "name": "Vision_Kuning",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.4",
+            "documentation": "Vision Sensor 3 (Metal/Kuning Bases)",
+            "debug": false
+          },
+          {
+            "name": "Diffuse_3",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.5",
+            "documentation": "Diffuse Sensor 3 at Pusher 3",
+            "debug": false
+          },
+          {
+            "name": "Pusher3_Front",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.6",
+            "documentation": "Pusher 3 Front Limit",
+            "debug": false
+          },
+          {
+            "name": "Pusher3_Back",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%IX1.7",
+            "documentation": "Pusher 3 Back Limit",
+            "debug": false
+          },
+          {
+            "name": "Conveyor_Run",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.0",
+            "documentation": "Belt Conveyor (6m)",
+            "debug": false
+          },
+          {
+            "name": "Emitter_Emit",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.1",
+            "documentation": "Emitter Spawn",
+            "debug": false
+          },
+          {
+            "name": "Pusher1_Out",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.2",
+            "documentation": "Pusher 1 (Hijau)",
+            "debug": false
+          },
+          {
+            "name": "Pusher2_Out",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.3",
+            "documentation": "Pusher 2 (Biru)",
+            "debug": false
+          },
+          {
+            "name": "Pusher3_Out",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.4",
+            "documentation": "Pusher 3 (Kuning/Metal)",
+            "debug": false
+          },
+          {
+            "name": "Start_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.5",
+            "documentation": "Start Button Light",
+            "debug": false
+          },
+          {
+            "name": "Stop_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.6",
+            "documentation": "Stop Button Light",
+            "debug": false
+          },
+          {
+            "name": "Reset_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.7",
+            "documentation": "Reset Button Light",
+            "debug": false
+          },
+          {
+            "name": "Counter_Hijau",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW0",
+            "documentation": "Digital Display 1 (Hijau)",
+            "debug": false
+          },
+          {
+            "name": "Counter_Biru",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW1",
+            "documentation": "Digital Display 2 (Biru)",
+            "debug": false
+          },
+          {
+            "name": "Counter_Kuning",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW2",
+            "documentation": "Digital Display 3 (Kuning/Metal)",
+            "debug": false
+          },
+          {
+            "name": "Counter_Total",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW3",
+            "documentation": "Digital Display 4 (Total Semua Barang)",
+            "debug": false
+          },
+          {
+            "name": "Tmp_Sum",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW4",
+            "documentation": "Intermediate sum for Counter_Total",
+            "debug": false
+          }
+        ]
+      }
+    },
+    "libraries": []
+  }
+}
