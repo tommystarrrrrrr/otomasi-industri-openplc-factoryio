@@ -1,67 +1,64 @@
-# Otomasi Industri — Sortir Barang 3 Warna (OpenPLC & Factory I/O)
+# Otomasi Industri — OpenPLC & Factory I/O
 
-Proyek mata kuliah **Otomasi Industri** yang mengintegrasikan **OpenPLC (Ladder Diagram)** dengan simulasi 3D **Factory I/O** melalui protokol **Modbus TCP/IP**.
+Repository proyek dan praktikum mata kuliah **Otomasi Industri** menggunakan **OpenPLC (Ladder Diagram)** yang terintegrasi dengan **Factory I/O** melalui protokol **Modbus TCP/IP**.
 
-## Arsitektur & Software
-- **PLC / Controller**: OpenPLC Editor v4.2.11 + OpenPLC Runtime v4.2.4 (`Remote Device` / Modbus TCP Client, polling `20 ms`)
-- **Plant Simulation**: Factory I/O v2.5.10 (`Modbus TCP/IP Server` pada `127.0.0.1:5030`, Slave ID `1`)
-- **Bahasa Pemrograman**: Ladder Diagram (LD) — [main.ld](ujian_sortir_plc/pous/programs/main.ld)
+## Proyek Utama: Sistem Sortir Barang 3 Warna
 
-## Fitur & Alur Kerja Sistem
-Sistem menyortir 3 jenis barang dari Emitter (**Green Product Base**, **Blue Product Base**, dan **Metal Product Base**):
-1. **Start**: Menjalankan Belt Conveyor dan Emitter (dengan kontrol pulsa `250 ms` setiap `2.5 s` agar jarak antar barang aman). *Vision Sensor* membaca jenis barang lalu mengunci (*latch*) ke *Diffuse Sensor* masing-masing stasiun. Saat *Diffuse Sensor* aktif, konveyor berhenti sementara, *Pusher* mendorong barang ke jalur buang, counter bertambah, lalu konveyor berjalan kembali setelah *Pusher* kembali ke *Back Limit*.
-2. **Stop (NC)**: Menghentikan sistem secara aman. Jika *Pusher* sedang berada di tengah langkah dorong saat tombol Stop ditekan, *Pusher* tetap mundur ke posisi *Back Limit* sebelum berhenti penuh. Menekan **Start** melanjutkan siklus.
-3. **Reset (NO)**: Menghentikan sistem, membersihkan seluruh *latch* dan status internal *Pusher*, serta mereset seluruh **Digital Display** (`Counter Hijau`, `Counter Biru`, `Counter Metal`, `Counter Total`) menjadi `0`.
-4. **Emergency Stop (NC Latching)**: Menghentikan seluruh output seketika dan mengabaikan tombol **Start**, **Stop**, maupun **Reset** selama Emergency Stop aktif. Melepas Emergency Stop mengizinkan sistem kembali berjalan.
+Simulasi stasiun sortir otomatis untuk memisahkan 3 jenis barang (**Green Product Base**, **Blue Product Base**, dan **Metal Product Base**) menggunakan 3 *Vision Sensor*, 3 *Diffuse Sensor*, dan 3 *Pusher* monostabil, lengkap dengan panel kontrol industri dan *Digital Display* counter.
 
-## Mapping I/O (Modbus TCP/IP)
+### Software & Protokol
+- **OpenPLC Editor**: v4.2.11 (bahasa *Ladder Diagram* — 66 rung pada `main.ld`)
+- **OpenPLC Runtime**: v4.2.4
+- **Factory I/O**: v2.5.10
+- **Komunikasi**: Modbus TCP/IP (`127.0.0.1:5030`, Slave ID `1`, polling `20 ms`)
+  - **Factory I/O** berperan sebagai **Modbus TCP/IP Server**
+  - **OpenPLC Runtime** berperan sebagai **Remote Device (Modbus TCP Client / Master)**
 
-### Discrete Inputs (Factory I/O → OpenPLC, FC2)
-| Alamat PLC | Variabel | Komponen Factory I/O |
-| :--- | :--- | :--- |
-| `%IX0.0` | `Start_Btn` | PB ON (NO) |
-| `%IX0.1` | `Stop_Btn_NC` | Push Button (NC) 0 |
-| `%IX0.2` | `Reset_Btn` | Reset Button 0 (NO) |
-| `%IX0.3` | `EStop_NC` | Emergency Stop 0 (NC) |
-| `%IX0.4` | `Vision_Hijau` | Vision Sensor 1 (Hijau) |
-| `%IX0.5` | `Diffuse_1` | Diffuse Sensor 1 (Hijau) |
-| `%IX0.6` | `Pusher1_Front` | Pusher 1 (Front Limit) |
-| `%IX0.7` | `Pusher1_Back` | Pusher 1 (Back Limit) |
-| `%IX1.0` | `Vision_Biru` | Vision Sensor 2 (Biru) |
-| `%IX1.1` | `Diffuse_2` | Diffuse Sensor 2 (Biru) |
-| `%IX1.2` | `Pusher2_Front` | Pusher 2 (Front Limit) |
-| `%IX1.3` | `Pusher2_Back` | Pusher 2 (Back Limit) |
-| `%IX1.4` | `Vision_Kuning` | Vision Sensor 3 (Metal) |
-| `%IX1.5` | `Diffuse_3` | Diffuse Sensor 3 (Metal) |
-| `%IX1.6` | `Pusher3_Front` | Pusher 3 (Front Limit) |
-| `%IX1.7` | `Pusher3_Back` | Pusher 3 (Back Limit) |
+---
 
-### Coils (OpenPLC → Factory I/O, FC15)
-| Alamat PLC | Variabel | Komponen Factory I/O |
-| :--- | :--- | :--- |
-| `%QX0.0` | `Conveyor_Run` | Belt Conveyor (6m) 0 |
-| `%QX0.1` | `Emitter_Emit` | Emitter 0 (Emit) |
-| `%QX0.2` | `Pusher1_Out` | Pusher 1 (Hijau) |
-| `%QX0.3` | `Pusher2_Out` | Pusher 2 (Biru) |
-| `%QX0.4` | `Pusher3_Out` | Pusher 3 (Metal) |
-| `%QX0.5` | `Start_Light` | L ON |
-| `%QX0.6` | `Stop_Light` | Push Button (NC) 0 (Light) |
-| `%QX0.7` | `Reset_Light` | Reset Button 0 (Light) |
+### Komponen pada Scene Factory I/O
+- **Belt Conveyor (6m)** × 1
+- **Emitter** × 1 (`Green Product Base`, `Blue Product Base`, `Metal Product Base`)
+- **Vision Sensor** × 3 (`Hijau`, `Biru`, `Metal`)
+- **Diffuse Photoelectric Sensor** × 3 (`Diffuse 1`, `Diffuse 2`, `Diffuse 3`)
+- **Monostable Pusher** × 3 (dilengkapi *Front Limit* & *Back Limit*)
+- **Remover** × 3 (aktif otomatis pada akhir tiap jalur *chute*)
+- **Panel Kontrol**: Tombol `Start` (NO), `Stop` (NC), `Reset` (NO), `Emergency Stop` (NC *latching*)
+- **Digital Display** × 4 (`Counter Hijau`, `Counter Biru`, `Counter Metal`, `Counter Total`)
 
-### Holding Registers (OpenPLC → Factory I/O, FC16)
-| Alamat PLC | Variabel | Komponen Factory I/O |
-| :--- | :--- | :--- |
-| `%QW0` | `Counter_Hijau` | Digital Display — Counter Hijau |
-| `%QW1` | `Counter_Biru` | Digital Display — Counter Biru |
-| `%QW2` | `Counter_Kuning` | Digital Display — Counter Metal |
-| `%QW3` | `Counter_Total` | Digital Display — Counter Total |
+---
 
-## Struktur Folder
-- `ujian_sortir_barang.factoryio` — File scene simulasi Factory I/O
-- `ujian_sortir_plc/` — Proyek OpenPLC Editor v4 (`project.json`, `main.ld`, dan konfigurasi `devices/remote/factoryio.json`)
+### Alur Kerja Sistem
+1. **Start**: Menekan tombol `Start` menyalakan konveyor dan membangkitkan pulsa `Emitter` teratur (jeda `2.5 s` saat konveyor berjalan, pulsa `250 ms`) agar jarak antar barang aman dan tidak bertumpuk.
+2. **Deteksi & Sortir**: `Vision Sensor` mendeteksi warna barang dan menyimpannya ke *latch* menuju `Diffuse Sensor` terkait (`TON` timeout `1.8 s` membersihkan *latch* usang). Saat barang tiba di `Diffuse Sensor`, konveyor berhenti sejenak, `Pusher` mendorong barang ke *chute* dan menaikkan counter warna serta total, lalu konveyor berjalan kembali setelah `Pusher` kembali ke *Back Limit*.
+3. **Stop**: Menekan tombol `Stop` menghentikan konveyor dan siklus sistem. Jika ada `Pusher` yang sedang di tengah langkah, `Pusher` tetap mundur kembali ke *Back Limit* demi keamanan. Menekan `Start` kembali akan melanjutkan siklus.
+4. **Reset**: Menekan tombol `Reset` (saat `Emergency Stop` tidak aktif) menghentikan sistem, membersihkan seluruh *latch* dan status `Pusher`, serta mereset seluruh counter (`Digital Display`) ke `0`.
+5. **Emergency Stop**: Menekan `Emergency Stop` langsung mematikan seluruh output fisik dan mengabaikan tombol `Start`, `Stop`, maupun `Reset`. Melepas/menekan kembali `Emergency Stop` akan mengizinkan sistem kembali beroperasi.
 
-## Cara Menjalankan
+---
+
+### Struktur Folder
+```text
+.
+├── README.md
+├── .gitignore
+├── docs/
+│   └── wiring-io-mapping.md        # Tabel alamat Modbus & I/O PLC
+├── ujian_sortir_barang.factoryio   # File scene Factory I/O v2.5.10
+└── ujian_sortir_plc/               # Proyek OpenPLC Editor v4
+    ├── project.json
+    ├── devices/
+    │   ├── configuration.json
+    │   └── remote/factoryio.json   # Konfigurasi Modbus TCP Client (127.0.0.1:5030)
+    └── pous/programs/main.ld       # Program Ladder Diagram
+```
+
+---
+
+### Cara Menjalankan Simulasi
 1. Jalankan **OpenPLC Runtime v4** (`StartOpenPLC.bat`).
-2. Buka `ujian_sortir_barang.factoryio` di **Factory I/O**, lalu pastikan di **File → Drivers** driver aktif adalah **Modbus TCP/IP Server** (`127.0.0.1:5030`, Slave ID `1`).
-3. Buka folder `ujian_sortir_plc/` di **OpenPLC Editor**, klik **Upload** ke `127.0.0.1`, lalu **Start PLC** hingga status menjadi `PLC: RUNNING`.
-4. Tekan **Play** di Factory I/O dan operasikan panel kontrol (**Start**, **Stop**, **Reset**, **Emergency Stop**).
+2. Buka `ujian_sortir_barang.factoryio` di **Factory I/O**, lalu pastikan di **File → Drivers** driver **`Modbus TCP/IP Server`** aktif pada `127.0.0.1:5030` (Slave ID `1`).
+3. Buka folder `ujian_sortir_plc` di **OpenPLC Editor**, klik **Upload** ke `127.0.0.1`, lalu klik **Start PLC** hingga status menjadi **`PLC: RUNNING`**.
+4. Kembali ke **Factory I/O**, tekan **Play**, lalu tekan tombol **Start** hijau pada panel kontrol.
+
+Detail pemetaan pin lengkap tersedia di [docs/wiring-io-mapping.md](docs/wiring-io-mapping.md).

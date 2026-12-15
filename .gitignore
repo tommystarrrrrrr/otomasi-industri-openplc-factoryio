@@ -1,11 +1,12 @@
-# Build & temporary files
+# Build & cache OpenPLC / Node
 build/
 *.o
 *.so
-*.bak
-*.tmp
+*.dll
+node_modules/
 
-# OS & Editor
+# OS & Editor temporary files
 .DS_Store
 Thumbs.db
-.vscode/
+*.tmp
+*.bak
